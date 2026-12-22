@@ -8,6 +8,7 @@ const router = createRouter({
   routes: [
     { path: '/', component: () => import('./pages/DashboardPage.vue') },
     { path: '/components', component: () => import('./pages/ComponentsPage.vue') },
+    { path: '/form', component: () => import('./pages/ApplicationFormPage.vue') },
   ],
 })
 createApp(App).use(router).mount('#app')

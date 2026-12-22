@@ -1,7 +1,7 @@
 {
   "name": "team-vue",
-  "version": "1.6.0",
-  "description": "Team standards for Vue 3 + frappe-ui 1.2.0 frontends and dashboards: vue-architecture, vue-common-components, dashboard-guide, the official frappe-ui reference (v1.2.0), plus the pr skill for PR bodies and the mobile-native skill for native-feeling mobile web apps.",
+  "version": "1.7.0",
+  "description": "Team standards for Vue 3 + frappe-ui 1.2.0 frontends and dashboards: vue-architecture, vue-common-components, dashboard-guide, form-design, the official frappe-ui reference (v1.2.0), plus the pr skill for PR bodies and the mobile-native skill for native-feeling mobile web apps.",
   "author": {
     "name": "Tech4socialsector"
   }

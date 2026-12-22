@@ -13,6 +13,7 @@ Repo: <https://github.com/Tech4socialsector/skills> (public) · [Release notes](
 | `vue-architecture` | add or change pages, routes, composables, services, stores or API calls, or scaffold a new Vue frontend |
 | `vue-common-components` | build any screen: tables, status badges, cards, dialogs, filters, pickers, empty states |
 | `dashboard-guide` | build, change or review a dashboard (UI design, KPIs, charts, filters, drilldowns, exports, security), with ready Vue + backend templates |
+| `form-design` | build or review a data-entry form: section layout and spacing, bold labels and small hints, frozen (read-only) fields, page length, error summary, accessibility (WCAG 2.2), Save draft, declarations that must be ticked before Submit, with tested Vue + backend templates |
 | `pr` | write a pull request body: Summary (diagram / diff-sketch / tree), Evidence (before → after), Merge Danger (one- or two-way door, blast radius). By [Matt Pocock](https://www.aihero.dev/skills-pr) (MIT, unchanged) |
 | `mobile-native` | build or review a web app / PWA for phones: sticky hover, tap highlight, `100vh` and notch (safe areas), input zoom, pull-to-refresh, bottom sheets, carousels, status bar. By [Emil Kowalski](https://github.com/emilkowalski/skills) (MIT, unchanged) |
 | `frappe-ui` | write frappe-ui markup (official reference for v1.2.0: exact props, slots, tokens, data composables) |
@@ -37,13 +38,14 @@ Expected output:
 ```
 Cloning https://github.com/Tech4socialsector/skills.git into /home/<you>/claude-skills ...
   installed  dashboard-guide
+  installed  form-design
   installed  frappe-ui
   installed  mobile-native
   installed  pr
   installed  vue-architecture
   installed  vue-common-components
   installed  frappe-app-dev (upstream frappe/skills@d213dce)
-Done: team skills v1.6.0 installed in /home/<you>/.claude/skills
+Done: team skills v1.7.0 installed in /home/<you>/.claude/skills
 ```
 
 > Prefer to look first? `git clone https://github.com/Tech4socialsector/skills.git ~/claude-skills`,
@@ -53,7 +55,7 @@ Done: team skills v1.6.0 installed in /home/<you>/.claude/skills
 1. VS Code: **Ctrl+Shift+P → Developer: Reload Window**. Terminal: start a new `claude`
    session.
 2. In the Claude Code chat, type `/`. You should see `vue-architecture`,
-   `vue-common-components`, `dashboard-guide`, `frappe-ui`, `mobile-native`, `pr` and `frappe-app-dev`.
+   `vue-common-components`, `dashboard-guide`, `form-design`, `frappe-ui`, `mobile-native`, `pr` and `frappe-app-dev`.
 3. Try it: *"Add a list page for <DocType> with search and a status column"*. Claude should
    follow the service → composable → page structure and use `DataTable` + `StatusBadge`.
    Or type `/pr` when you open a pull request.
@@ -107,6 +109,7 @@ claude-skills/
 ├── .github/workflows/ci.yml   CI: runs everything in tests/ on every push and pull request
 ├── skills/                    ← every team skill lives here, one folder each
 │   ├── dashboard-guide/       SKILL.md, references/, templates/
+│   ├── form-design/           SKILL.md, references/, templates/
 │   ├── frappe-ui/             official frappe-ui skill v1.2.0 (MIT, unchanged)
 │   ├── mobile-native/         Emil Kowalski's mobile-native skill (MIT, unchanged)
 │   ├── pr/                    Matt Pocock's pr skill (MIT, unchanged)
@@ -184,7 +187,7 @@ with four jobs. **Don't merge to `main` while CI is red**: teammates install str
 | Skills & manifests | Every `SKILL.md` starts with valid frontmatter; `name` = folder; team descriptions ≤ 200 chars; vendored skills ship a `LICENSE.md`; manifests, CHANGELOG entry for the version, `upstream-skills.txt`; Python templates compile; ShellCheck | `python3 tests/check_skills.py` |
 | Installer behaviour | 31 checks: one-line install, update + self-restart, deleted-skill removal, local edits kept, upstream folders, clash and bad-line refusal, failed download, project target, replacing `npx skills` symlinks safely | `bash tests/test_install.sh` |
 | Plugin validation | Official `claude plugin validate .` | `claude plugin validate .` |
-| Vue templates | Builds every template on frappe-ui 1.2.0 + Vite 7; unit tests for `useDashboardFilters`; Playwright e2e on the dashboard and shared components (render, single request per Apply, drilldown, paging, search, sort, 360 px, no console warnings) | `cd tests/templates && npm ci && npx playwright install chromium && npm run build && npm run test:unit && npm run test:e2e` |
+| Vue templates | Builds every template on frappe-ui 1.2.0 + Vite 7; unit tests for `useDashboardFilters` and `formValidation`; Playwright e2e on the dashboard, shared components and the form (render, single request per Apply, drilldown, paging, search, sort, label/hint sizes, frozen fields, error summary, Save draft, declarations block Submit, 360 px, no console warnings) | `cd tests/templates && npm ci && npx playwright install chromium && npm run build && npm run test:unit && npm run test:e2e` |
 
 When you change a template, add or update a check in `tests/templates/`. When you fix a bug,
 add a test that fails without the fix.
@@ -267,6 +270,7 @@ cd ~/claude-skills/skills
 zip -r ~/vue-architecture.zip vue-architecture
 zip -r ~/vue-common-components.zip vue-common-components
 zip -r ~/dashboard-guide.zip dashboard-guide
+zip -r ~/form-design.zip form-design
 zip -r ~/pr.zip pr
 ```
 

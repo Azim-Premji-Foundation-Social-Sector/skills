@@ -5,7 +5,7 @@
   "scripts": {
     "sync": "node sync.mjs",
     "build": "npm run sync && vite build",
-    "test:unit": "npm run sync && node unit/useDashboardFilters.test.mjs",
+    "test:unit": "npm run sync && node --test unit/*.test.mjs",
     "test:e2e": "npm run sync && node e2e/e2e.mjs"
   },
   "dependencies": {

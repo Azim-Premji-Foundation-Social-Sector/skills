@@ -9,6 +9,52 @@ Version numbers follow [Semantic Versioning](https://semver.org); the current ve
 
 ---
 
+## v1.7.0 (2026-12-22)
+
+### Features
+- **New skill: `form-design`**. It sets how every data-entry form looks and behaves, taken from
+  the CLAT admission portal's application form:
+  - **Layout:** one card per page (`p-4 sm:p-6`, `max-w-4xl`), titled sections with a hairline
+    between them, a two-column grid (`gap-x-10 gap-y-6`) that drops to one column on phones, and
+    wide fields spanning both columns.
+  - **Type:** field labels 14px semibold, hints under fields 12px grey, section headings 18px
+    bold. Inputs are 16px on touch screens, so iOS doesn't zoom in.
+  - **Frozen fields:** frappe-ui's grey disabled look, a hint saying where the value comes from,
+    and a "Request a change" link. They're never sent back, and the server ignores them.
+  - **Page length:** at most about 6 sections or 35 fields per page; longer forms become steps.
+  - **Save draft:** sits beside Submit, has no required checks and always saves.
+  - **Declarations:** Submit is refused until every declaration is ticked, in the browser and
+    on the server (`check_submission()`, called from the controller).
+  - **Errors:** after a failed Submit, an error summary at the top of the card takes focus. It
+    lists every problem in form order as a link to its field, and shrinks as problems are fixed.
+  - **Industry standards:** `references/industry-standards.md` collects rules from GOV.UK, WCAG
+    2.2 AA, NN/g and Baymard, with the reason for each. It covers `autocomplete` on personal
+    fields, text + `inputmode` instead of `type="number"` for IDs and phones, never blocking
+    paste, no Reset button, keyboard-only use, "Step N of M", a review page before a legal or
+    money submit, and a confirmation with a reference number.
+- Templates: `form.css`, `FormSection.vue`, `FormField.vue`, `DeclarationList.vue`,
+  `formValidation.js`, `form.service.js`, `ApplicationFormPage.vue` and `form_api.py`, plus a
+  form review checklist.
+
+### Implementation
+- The test app builds the form templates and has 7 new unit tests for `formValidation.js`. It
+  also has 32 new Playwright checks: label, hint and heading sizes, frozen fields, the
+  two-column and one-column grid, `autocomplete` attributes, the error summary (order, focus,
+  links, shrinking) and `aria-invalid`, Save draft with an incomplete form, empty Submit blocked,
+  declarations blocking Submit, read-only after Submit, and 16px inputs on touch screens. The
+  declaration checks were verified both ways: they fail when the declaration rule is removed.
+- The mock backend answers `get_form`, `save_draft` and `submit_form`. Like `form_api.py`, it
+  ignores frozen fields and refuses a submit without the declarations.
+- The e2e "no console warnings" check ignores two warnings that frappe-ui 1.2.0's own
+  `dialog.confirm` prints (a reactive component, and a missing dialog Description). Any other
+  warning still fails.
+- CI also compiles `form-design/templates/form_api.py`.
+
+### Upgrade notes
+- Run `bash ~/claude-skills/install.sh`. You'll see `installed form-design`.
+
+---
+
 ## v1.6.0 (2026-12-03)
 
 ### Features

@@ -10,7 +10,7 @@
     {
       "name": "team-vue",
       "source": "./",
-      "description": "Team standards for Vue 3 + frappe-ui 1.2.0: architecture, shared components, dashboards, and the official frappe-ui reference."
+      "description": "Team standards for Vue 3 + frappe-ui 1.2.0: architecture, shared components, dashboards, forms, and the official frappe-ui reference."
     }
   ]
 }

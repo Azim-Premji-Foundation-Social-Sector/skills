@@ -25,7 +25,7 @@ jobs:
       - name: Check skill frontmatter, manifests, CHANGELOG, upstream list
         run: python3 tests/check_skills.py
       - name: Compile Python templates (py3.11, like many Frappe servers)
-        run: python3 -m py_compile skills/dashboard-guide/templates/dashboard_api.py
+        run: python3 -m py_compile skills/dashboard-guide/templates/dashboard_api.py skills/form-design/templates/form_api.py
       - name: ShellCheck
         run: shellcheck -S warning install.sh tests/test_install.sh
 
@@ -69,7 +69,7 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Build (frappe-ui 1.2.0 + Vite 7)
         run: npm run build
-      - name: Unit tests (useDashboardFilters)
+      - name: Unit tests (useDashboardFilters, formValidation)
         run: npm run test:unit
       - name: End-to-end tests (Playwright)
         run: npm run test:e2e

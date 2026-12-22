@@ -5,6 +5,7 @@ Each folder here is one team skill (`<name>/SKILL.md` + optional `references/` a
 | Folder | Source |
 |---|---|
 | `dashboard-guide/` | team |
+| `form-design/` | team |
 | `vue-architecture/` | team |
 | `vue-common-components/` | team |
 | `frappe-ui/` | official frappe-ui v1.2.0 skill (MIT, unchanged) |

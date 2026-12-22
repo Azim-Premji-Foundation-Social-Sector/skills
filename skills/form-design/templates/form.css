@@ -1,0 +1,44 @@
+/* src/form.css — team form typography. Import it once, after frappe-ui's CSS:
+     @import 'frappe-ui/style.css';
+     @import './form.css';
+   Every rule is scoped to .app-form (the form card), so other screens keep frappe-ui's defaults.
+   Each field reads title → input → hint: bold title, 14px input, smaller grey hint. */
+
+/* Field titles: a step above the input. Only inside the field grid, so checkbox and
+   declaration labels keep their normal weight. (frappe-ui's label is 13px ink-gray-6.) */
+.app-form .form-grid [data-slot='label'] {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  @apply text-ink-gray-8;
+}
+
+/* Hints under inputs ("From your CLAT record", "As on your Class X marks card"): smaller than
+   the title, so the title still leads even with large serif fonts. */
+.app-form [data-slot='description'] {
+  font-size: 12px;
+  line-height: 1.45;
+  margin-top: 0.25rem;
+  @apply text-ink-gray-5;
+}
+
+/* Section headings (Personal details, Address…) stay a clear step above the field titles. */
+.app-form .form-section-title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  @apply text-ink-gray-9;
+}
+
+/* Frozen fields: frappe-ui's disabled style (bg-surface-gray-1, text-ink-gray-5, no border)
+   already differs from editable ones (bg-surface-gray-2). Add the cursor so it's obvious on hover. */
+.app-form :is(input, textarea, select, button[role='combobox']):disabled {
+  cursor: not-allowed;
+}
+
+/* Phones: iOS zooms into a field under 16px and stays zoomed. Desktop keeps 14px. */
+@media (pointer: coarse) {
+  .app-form :is(input:not([type='checkbox']):not([type='radio']):not([type='file']), textarea, select) {
+    font-size: 16px;
+  }
+}
