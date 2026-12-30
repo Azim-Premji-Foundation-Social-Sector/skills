@@ -9,6 +9,42 @@ Version numbers follow [Semantic Versioning](https://semver.org); the current ve
 
 ---
 
+## v1.8.0 (2026-12-30)
+
+### Features
+- **New skill: `codebase-design`**, by Matt Pocock. A shared vocabulary for designing *deep
+  modules* (lots of behaviour behind a small interface): module, interface, depth, seam,
+  adapter, leverage, locality, plus the deletion test, how to deepen code given its
+  dependencies (in-process, local stand-in, ports & adapters, mock), and a "design it twice"
+  pattern that compares several interface designs. Claude uses it when you design or
+  restructure a module.
+- **New skill: `improve-codebase-architecture`**, by Matt Pocock. Type
+  `/improve-codebase-architecture` (Claude never starts it by itself). It looks at the parts of
+  the code that change most, finds shallow modules, and writes a visual HTML report of
+  refactor candidates to your temp folder (nothing is added to the repo). Then it works through
+  the one you pick with you.
+- **New skill: `grilling`**, by Matt Pocock. Say "grill me" about a plan or decision: Claude
+  asks numbered rounds of questions, each with its recommended answer, and looks up facts
+  itself instead of asking you, until every decision is settled.
+- **New skill: `domain-modeling`**, by Matt Pocock. While you design, Claude challenges fuzzy
+  terms and keeps the project's `GLOSSARY.md` and decision records (`docs/adr/`) up to date,
+  creating them only when there's something to write.
+- All four are copied unchanged from `mattpocock/skills@558baad` (MIT), with `LICENSE.md` and
+  a `VERSION.md` showing how to update them. `improve-codebase-architecture` uses the other
+  three.
+
+### Bug Fixes
+- None.
+
+### Upgrade notes
+- Run `bash ~/claude-skills/install.sh`. You'll see `installed` lines for `codebase-design`,
+  `domain-modeling`, `grilling` and `improve-codebase-architecture`.
+- If you already have any of these four in `~/.claude/skills` (for example `grilling` from
+  Matt Pocock's setup, or an `npx skills` link), the installer replaces it with the team copy.
+  An `npx skills` link's target in `~/.agents/skills` isn't changed.
+
+---
+
 ## v1.7.0 (2026-12-22)
 
 ### Features
