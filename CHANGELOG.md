@@ -9,6 +9,44 @@ Version numbers follow [Semantic Versioning](https://semver.org); the current ve
 
 ---
 
+## v1.9.0 (2026-12-31)
+
+### Features
+- **New skill: `frappe-backend`**. The team's rules for production Frappe Python code, so every
+  teammate's Claude follows them, not only those who have them in a personal `CLAUDE.md`:
+  - **Permissions:** access comes from Role Permissions, User Permissions and permission hooks.
+    Roles are hardcoded only for safety guards, security boundaries (portal vs staff, own
+    records only), workflow roles and shipped defaults, each with a comment.
+  - **Whitelisted methods:** check permission first, validate every argument, POST for writes,
+    allow-listed fields only, `allow_guest` only with `@rate_limit`.
+  - **Queries:** `get_list` for user-facing reads, parameters only, allow-listed sort fields,
+    no N+1, the v16 aggregate syntax.
+  - **Business rules** in controllers / `doc_events`; when `ignore_permissions`, `commit()` and
+    `enqueue` are allowed.
+  - **Schema and migrate:** bump `modified` on hand-edited JSON, rename patches, idempotent
+    patches in the right `patches.txt` section, check app branches before migrate (a missing
+    DocType gets deleted with its data).
+  - **Server Scripts**, docs in `spec/` (including where `GLOSSARY.md` and ADRs go), tests with
+    a full-access and a restricted user, and no writes to live sites.
+  - **v15 vs v16:** a `has_permission` hook that returns `None` means "no opinion" on v15 but
+    **deny** on v16. The skill says to always return `True` or `False`.
+- Templates: `api.py` (read, list, POST update, rate-limited guest form), `permissions.py`
+  (own-records-only hooks), `patch.py` (idempotent backfill) and `test_api.py` (permission tests
+  that work on v15 and v16), plus a backend review checklist.
+- `vue-architecture` §7 now points to `frappe-backend` for the full backend rules.
+
+### Implementation
+- Templates were run against local Frappe 15.117 and 16.65 sites (on the core `ToDo` DocType,
+  everything rolled back): 29 checks each, covering permission refusals, allowlists, POST-only
+  registration, escaped SQL from the query hook, the `None` behaviour of `has_permission` on
+  each version, running the patch twice, and the test template's own 5 tests.
+- CI also compiles `frappe-backend/templates/*.py`.
+
+### Upgrade notes
+- Run `bash ~/claude-skills/install.sh`. You'll see `installed frappe-backend`.
+
+---
+
 ## v1.8.0 (2026-12-30)
 
 ### Features

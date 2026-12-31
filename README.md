@@ -14,6 +14,7 @@ Repo: <https://github.com/Tech4socialsector/skills> (public) · [Release notes](
 | `vue-common-components` | build any screen: tables, status badges, cards, dialogs, filters, pickers, empty states |
 | `dashboard-guide` | build, change or review a dashboard (UI design, KPIs, charts, filters, drilldowns, exports, security), with ready Vue + backend templates |
 | `form-design` | build or review a data-entry form: section layout and spacing, bold labels and small hints, frozen (read-only) fields, page length, error summary, accessibility (WCAG 2.2), Save draft, declarations that must be ticked before Submit, with tested Vue + backend templates |
+| `frappe-backend` | write or review Frappe Python: permissions and when a role may be hardcoded, whitelisted methods, safe queries, controllers, permission hooks, patches, migrate safety, tests, with templates tested on v15 and v16 |
 | `pr` | write a pull request body: Summary (diagram / diff-sketch / tree), Evidence (before → after), Merge Danger (one- or two-way door, blast radius). By [Matt Pocock](https://www.aihero.dev/skills-pr) (MIT, unchanged) |
 | `codebase-design` | design or restructure a module: shared deep-module vocabulary (module, interface, depth, seam, adapter, leverage, locality), deepening by dependency type, "design it twice". By [Matt Pocock](https://github.com/mattpocock/skills) (MIT, unchanged) |
 | `improve-codebase-architecture` | type `/improve-codebase-architecture`: scans recent hot spots for shallow modules, writes a visual HTML report of deepening candidates, then works through the one you pick. Never runs by itself. By [Matt Pocock](https://github.com/mattpocock/skills) (MIT, unchanged) |
@@ -45,6 +46,7 @@ Cloning https://github.com/Tech4socialsector/skills.git into /home/<you>/claude-
   installed  dashboard-guide
   installed  domain-modeling
   installed  form-design
+  installed  frappe-backend
   installed  frappe-ui
   installed  grilling
   installed  improve-codebase-architecture
@@ -53,7 +55,7 @@ Cloning https://github.com/Tech4socialsector/skills.git into /home/<you>/claude-
   installed  vue-architecture
   installed  vue-common-components
   installed  frappe-app-dev (upstream frappe/skills@d213dce)
-Done: team skills v1.8.0 installed in /home/<you>/.claude/skills
+Done: team skills v1.9.0 installed in /home/<you>/.claude/skills
 ```
 
 > Prefer to look first? `git clone https://github.com/Tech4socialsector/skills.git ~/claude-skills`,
@@ -63,7 +65,7 @@ Done: team skills v1.8.0 installed in /home/<you>/.claude/skills
 1. VS Code: **Ctrl+Shift+P → Developer: Reload Window**. Terminal: start a new `claude`
    session.
 2. In the Claude Code chat, type `/`. You should see `vue-architecture`,
-   `vue-common-components`, `dashboard-guide`, `form-design`, `frappe-ui`, `mobile-native`, `pr`,
+   `vue-common-components`, `dashboard-guide`, `form-design`, `frappe-backend`, `frappe-ui`, `mobile-native`, `pr`,
    `codebase-design`, `improve-codebase-architecture`, `grilling`, `domain-modeling` and
    `frappe-app-dev`.
 3. Try it: *"Add a list page for <DocType> with search and a status column"*. Claude should
@@ -122,6 +124,7 @@ claude-skills/
 │   ├── dashboard-guide/       SKILL.md, references/, templates/
 │   ├── domain-modeling/       Matt Pocock's domain-modeling skill (MIT, unchanged)
 │   ├── form-design/           SKILL.md, references/, templates/
+│   ├── frappe-backend/        SKILL.md, references/, templates/
 │   ├── frappe-ui/             official frappe-ui skill v1.2.0 (MIT, unchanged)
 │   ├── grilling/              Matt Pocock's grilling skill (MIT, unchanged)
 │   ├── improve-codebase-architecture/  Matt Pocock's skill (MIT, unchanged)
@@ -200,7 +203,7 @@ with four jobs. **Don't merge to `main` while CI is red**: teammates install str
 | Job | What it checks | Run it locally |
 |---|---|---|
 | Skills & manifests | Every `SKILL.md` starts with valid frontmatter; `name` = folder; team descriptions ≤ 200 chars; vendored skills ship a `LICENSE.md`; manifests, CHANGELOG entry for the version, `upstream-skills.txt`; Python templates compile; ShellCheck | `python3 tests/check_skills.py` |
-| Installer behaviour | 41 checks: one-line install, update + self-restart, deleted-skill removal, local edits kept, upstream folders, clash and bad-line refusal, failed download, project target, replacing `npx skills` symlinks safely | `bash tests/test_install.sh` |
+| Installer behaviour | 43 checks: one-line install, update + self-restart, deleted-skill removal, local edits kept, upstream folders, clash and bad-line refusal, failed download, project target, replacing `npx skills` symlinks safely | `bash tests/test_install.sh` |
 | Plugin validation | Official `claude plugin validate .` | `claude plugin validate .` |
 | Vue templates | Builds every template on frappe-ui 1.2.0 + Vite 7; unit tests for `useDashboardFilters` and `formValidation`; Playwright e2e on the dashboard, shared components and the form (render, single request per Apply, drilldown, paging, search, sort, label/hint sizes, frozen fields, error summary, Save draft, declarations block Submit, 360 px, no console warnings) | `cd tests/templates && npm ci && npx playwright install chromium && npm run build && npm run test:unit && npm run test:e2e` |
 
@@ -286,6 +289,7 @@ zip -r ~/vue-architecture.zip vue-architecture
 zip -r ~/vue-common-components.zip vue-common-components
 zip -r ~/dashboard-guide.zip dashboard-guide
 zip -r ~/form-design.zip form-design
+zip -r ~/frappe-backend.zip frappe-backend
 zip -r ~/pr.zip pr
 zip -r ~/improve-codebase-architecture.zip improve-codebase-architecture
 zip -r ~/grilling.zip grilling
