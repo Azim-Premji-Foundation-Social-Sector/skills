@@ -25,7 +25,7 @@ jobs:
       - name: Check skill frontmatter, manifests, CHANGELOG, upstream list
         run: python3 tests/check_skills.py
       - name: Compile Python templates (py3.11, like many Frappe servers)
-        run: python3 -m py_compile skills/dashboard-guide/templates/dashboard_api.py skills/form-design/templates/form_api.py
+        run: python3 -m py_compile skills/dashboard-guide/templates/dashboard_api.py skills/form-design/templates/form_api.py skills/frappe-backend/templates/*.py
       - name: ShellCheck
         run: shellcheck -S warning install.sh tests/test_install.sh
 

@@ -130,6 +130,8 @@ Copy-ready example of each layer: [references/layers.md](references/layers.md).
 - Never swallow errors. Each one either shows in the UI or is re-thrown.
 
 ## 7. Backend rules (Frappe)
+The essentials for a Vue frontend's API are below. The full team rules (roles, permission hooks,
+patches, migrate safety) are in the `frappe-backend` skill.
 - One module per feature: `<app>/api/<feature>.py`. Put private helpers (`_get`, `_require`) at
   the top.
 - Every `@frappe.whitelist()` **starts with a permission check**: `doc.check_permission(ptype)`,
