@@ -10,3 +10,4 @@
 # Lines starting with # are ignored.
 
 frappe-app-dev | frappe/skills | d213dce39942c969293e9fe7feb96ab33cbba25c | skills/frappe-app-dev
+frappe-code-review | frappe/skills | d213dce39942c969293e9fe7feb96ab33cbba25c | skills/frappe-code-review

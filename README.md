@@ -20,8 +20,11 @@ Repo: <https://github.com/Tech4socialsector/skills> (public) · [Release notes](
 | `improve-codebase-architecture` | type `/improve-codebase-architecture`: scans recent hot spots for shallow modules, writes a visual HTML report of deepening candidates, then works through the one you pick. Never runs by itself. By [Matt Pocock](https://github.com/mattpocock/skills) (MIT, unchanged) |
 | `grilling` | say "grill me" about a plan or decision: numbered rounds of questions, each with a recommended answer, until every decision is settled. By [Matt Pocock](https://github.com/mattpocock/skills) (MIT, unchanged) |
 | `domain-modeling` | discuss a project's terms, or write a `GLOSSARY.md` or an ADR (`docs/adr/`). By [Matt Pocock](https://github.com/mattpocock/skills) (MIT, unchanged) |
+| `performance` | make a web page load or respond faster: measure first (browser trace, Lighthouse, real-user data), then fix loading order, JS bundle size, images, fonts, caching, long lists and third-party scripts. By [Addy Osmani](https://github.com/addyosmani/web-quality-skills) (MIT, unchanged) |
+| `core-web-vitals` | fix Google's three page-experience scores: LCP (loading), INP (response to clicks) and CLS (content jumping), with per-metric guides. By [Addy Osmani](https://github.com/addyosmani/web-quality-skills) (MIT, unchanged) |
 | `mobile-native` | build or review a web app / PWA for phones: sticky hover, tap highlight, `100vh` and notch (safe areas), input zoom, pull-to-refresh, bottom sheets, carousels, status bar. By [Emil Kowalski](https://github.com/emilkowalski/skills) (MIT, unchanged) |
 | `frappe-ui` | write frappe-ui markup (official reference for v1.2.0: exact props, slots, tokens, data composables) |
+| `frappe-code-review` | review Frappe code: correctness, security, performance (response-time targets, indexes, caching, no DB calls in loops), concurrency, API compatibility, tests (official Frappe skill, downloaded by the installer; see [Upstream skills](#upstream-skills)) |
 | `frappe-app-dev` | work in any Frappe app (hooks.py + DocTypes): write or review backend code, run migrate or tests, set up a test site for a PR (official Frappe skill, downloaded by the installer; see [Upstream skills](#upstream-skills)) |
 
 ---
@@ -43,6 +46,7 @@ Expected output:
 ```
 Cloning https://github.com/Tech4socialsector/skills.git into /home/<you>/claude-skills ...
   installed  codebase-design
+  installed  core-web-vitals
   installed  dashboard-guide
   installed  domain-modeling
   installed  form-design
@@ -51,11 +55,13 @@ Cloning https://github.com/Tech4socialsector/skills.git into /home/<you>/claude-
   installed  grilling
   installed  improve-codebase-architecture
   installed  mobile-native
+  installed  performance
   installed  pr
   installed  vue-architecture
   installed  vue-common-components
   installed  frappe-app-dev (upstream frappe/skills@d213dce)
-Done: team skills v1.9.0 installed in /home/<you>/.claude/skills
+  installed  frappe-code-review (upstream frappe/skills@d213dce)
+Done: team skills v1.10.0 installed in /home/<you>/.claude/skills
 ```
 
 > Prefer to look first? `git clone https://github.com/Tech4socialsector/skills.git ~/claude-skills`,
@@ -66,8 +72,8 @@ Done: team skills v1.9.0 installed in /home/<you>/.claude/skills
    session.
 2. In the Claude Code chat, type `/`. You should see `vue-architecture`,
    `vue-common-components`, `dashboard-guide`, `form-design`, `frappe-backend`, `frappe-ui`, `mobile-native`, `pr`,
-   `codebase-design`, `improve-codebase-architecture`, `grilling`, `domain-modeling` and
-   `frappe-app-dev`.
+   `codebase-design`, `improve-codebase-architecture`, `grilling`, `domain-modeling`,
+   `performance`, `core-web-vitals`, `frappe-app-dev` and `frappe-code-review`.
 3. Try it: *"Add a list page for <DocType> with search and a status column"*. Claude should
    follow the service → composable → page structure and use `DataTable` + `StatusBadge`.
    Or type `/pr` when you open a pull request.
@@ -121,6 +127,7 @@ claude-skills/
 ├── .github/workflows/ci.yml   CI: runs everything in tests/ on every push and pull request
 ├── skills/                    ← every team skill lives here, one folder each
 │   ├── codebase-design/       Matt Pocock's codebase-design skill (MIT, unchanged)
+│   ├── core-web-vitals/       Addy Osmani's core-web-vitals skill (MIT, unchanged)
 │   ├── dashboard-guide/       SKILL.md, references/, templates/
 │   ├── domain-modeling/       Matt Pocock's domain-modeling skill (MIT, unchanged)
 │   ├── form-design/           SKILL.md, references/, templates/
@@ -129,6 +136,7 @@ claude-skills/
 │   ├── grilling/              Matt Pocock's grilling skill (MIT, unchanged)
 │   ├── improve-codebase-architecture/  Matt Pocock's skill (MIT, unchanged)
 │   ├── mobile-native/         Emil Kowalski's mobile-native skill (MIT, unchanged)
+│   ├── performance/           Addy Osmani's performance skill (MIT, unchanged)
 │   ├── pr/                    Matt Pocock's pr skill (MIT, unchanged)
 │   ├── vue-architecture/      SKILL.md, references/, templates/
 │   └── vue-common-components/ SKILL.md, references/, templates/
@@ -185,8 +193,8 @@ git pull
   Nothing may come before the first `---`, not even a blank line, or Claude can't read the skill.
 - Keep `SKILL.md` short. Put details in `references/*.md` and code in `templates/`.
 - No secrets, credentials, personal data or internal URLs. **This repo is public.**
-- **Vendored skills** (`codebase-design/`, `domain-modeling/`, `frappe-ui/`, `grilling/`,
-  `improve-codebase-architecture/`, `mobile-native/`, `pr/`) are copied unchanged from MIT-licensed repos, with
+- **Vendored skills** (`codebase-design/`, `core-web-vitals/`, `domain-modeling/`, `frappe-ui/`,
+  `grilling/`, `improve-codebase-architecture/`, `mobile-native/`, `performance/`, `pr/`) are copied unchanged from MIT-licensed repos, with
   `LICENSE.md` and a `VERSION.md` saying where they came from and how to update them. Don't edit
   them; put team rules in our own skills.
 - **Don't edit `skills/frappe-ui/`.** It's the official upstream reference. To upgrade it, follow
@@ -203,7 +211,7 @@ with four jobs. **Don't merge to `main` while CI is red**: teammates install str
 | Job | What it checks | Run it locally |
 |---|---|---|
 | Skills & manifests | Every `SKILL.md` starts with valid frontmatter; `name` = folder; team descriptions ≤ 200 chars; vendored skills ship a `LICENSE.md`; manifests, CHANGELOG entry for the version, `upstream-skills.txt`; Python templates compile; ShellCheck | `python3 tests/check_skills.py` |
-| Installer behaviour | 43 checks: one-line install, update + self-restart, deleted-skill removal, local edits kept, upstream folders, clash and bad-line refusal, failed download, project target, replacing `npx skills` symlinks safely | `bash tests/test_install.sh` |
+| Installer behaviour | 47 checks: one-line install, update + self-restart, deleted-skill removal, local edits kept, upstream folders, clash and bad-line refusal, failed download, project target, replacing `npx skills` symlinks safely | `bash tests/test_install.sh` |
 | Plugin validation | Official `claude plugin validate .` | `claude plugin validate .` |
 | Vue templates | Builds every template on frappe-ui 1.2.0 + Vite 7; unit tests for `useDashboardFilters` and `formValidation`; Playwright e2e on the dashboard, shared components and the form (render, single request per Apply, drilldown, paging, search, sort, label/hint sizes, frozen fields, error summary, Save draft, declarations block Submit, 360 px, no console warnings) | `cd tests/templates && npm ci && npx playwright install chromium && npm run build && npm run test:unit && npm run test:e2e` |
 
@@ -237,6 +245,7 @@ folder** (SKILL.md plus any references/ or scripts/) at an exact, pinned commit.
 | Skill | Source | Pinned commit |
 |---|---|---|
 | `frappe-app-dev` | [frappe/skills](https://github.com/frappe/skills/tree/main/skills/frappe-app-dev) | `d213dce` (2026-11-13) |
+| `frappe-code-review` | [frappe/skills](https://github.com/frappe/skills/tree/main/skills/frappe-code-review) | `d213dce` (2026-11-13) |
 
 `frappe-app-dev` is written for Frappe's **Pilot** CLI (`pilot frappe --site SITE …`). On a plain
 `bench` setup, read `pilot frappe` as `bench` and `pilot start` as `bench start`; its Code and
@@ -272,12 +281,15 @@ Use **one** method per machine, or Claude sees two copies of each skill.
 ```
 
 Update with `/plugin marketplace update team-skills`, then `/plugin` → Installed → Update now.
-The plugin doesn't include the upstream skills. Install `frappe-app-dev` separately:
+The plugin doesn't include the upstream skills. Install `frappe-app-dev` and `frappe-code-review`
+separately:
 
 ```bash
-mkdir -p ~/.claude/skills/frappe-app-dev
-curl -fsSL https://raw.githubusercontent.com/frappe/skills/d213dce39942c969293e9fe7feb96ab33cbba25c/skills/frappe-app-dev/SKILL.md \
-  -o ~/.claude/skills/frappe-app-dev/SKILL.md
+for s in frappe-app-dev frappe-code-review; do
+  mkdir -p ~/.claude/skills/$s
+  curl -fsSL https://raw.githubusercontent.com/frappe/skills/d213dce39942c969293e9fe7feb96ab33cbba25c/skills/$s/SKILL.md \
+    -o ~/.claude/skills/$s/SKILL.md
+done
 ```
 
 **Claude.ai web chat:** turn on code execution in Settings → Capabilities, then zip each skill
@@ -296,6 +308,7 @@ zip -r ~/grilling.zip grilling
 zip -r ~/domain-modeling.zip domain-modeling
 ```
 
-Don't upload `frappe-ui`, `mobile-native`, `codebase-design` or `frappe-app-dev` to claude.ai, because their descriptions are over
+Don't upload `frappe-ui`, `mobile-native`, `codebase-design`, `performance`, `core-web-vitals`,
+`frappe-app-dev` or `frappe-code-review` to claude.ai, because their descriptions are over
 claude.ai's 200-character limit. On a Team or Enterprise plan, an owner can provision the skills
 for everyone (Organization settings → Plugins & skills).

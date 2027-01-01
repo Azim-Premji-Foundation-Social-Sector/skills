@@ -148,16 +148,38 @@ Keep the same layers. In `services/`, use `useFetch` from `@vueuse/core` instead
 (see the `frappe-ui` skill's SETUP.md). Pages and components stay the same. The rules in §7
 apply in that backend's language.
 
-## 9. Step-by-step guides
+## 9. Performance
+Measure before changing anything: a Chrome performance trace or Vue DevTools for a slow
+interaction, the `performance` and `core-web-vitals` skills for page load. Fix what the trace
+shows, then measure again.
+- **Bundle:** routes are already lazy (§3). Load heavy widgets (charts, rich-text editors, maps)
+  with `defineAsyncComponent(() => import('./Chart.vue'))`; a bare `() => import()` in `:is`
+  doesn't lazy-load in Vue 3. Import named functions (`import { debounce } from 'lodash-es'`),
+  not whole libraries. Check `yarn build` output: a new chunk over ~500 KB needs a reason.
+- **Data:** page on the server (`useList` `limit`/`start`), fetch only the fields the view
+  shows, and filter on the server, not in a `computed` over everything. One request per view,
+  never one per row: add a batch endpoint instead. Debounce search inputs (~300 ms).
+  `cacheKey` only for lists that don't vary by id (see the `frappe-ui` skill's DATA.md).
+- **Reactivity:** large read-only data (chart series, big lookups) goes in `shallowRef`;
+  third-party instances (chart, map, editor objects) get `markRaw`. Derived values are
+  `computed`, not functions called in the template. Avoid `deep: true` watchers on big objects.
+- **Lists:** `:key` is the record `name`, never the index. More than ~200 rendered rows: page
+  them; if the design truly needs them all, virtualise (e.g. `useVirtualList` from
+  `@vueuse/core`). `v-show` for panels toggled often, `v-if` for the rest. `v-memo` only where
+  a trace shows repeated re-renders.
+- **Cleanup:** remove listeners, intervals and observers in `onUnmounted`.
+
+## 10. Step-by-step guides
 - New feature: [references/new-feature-checklist.md](references/new-feature-checklist.md)
 - New Vue frontend in a Frappe app: [references/scaffold.md](references/scaffold.md)
 - Working in a frappe-ui 0.1.x app: [references/legacy-0.1.md](references/legacy-0.1.md)
 
-## 10. Before finishing
+## 11. Before finishing
 - [ ] No endpoint strings or `fetch(` outside `services/`
 - [ ] `useCall`/`useList` only called during setup
 - [ ] Loading, error and empty states present
 - [ ] Every new or changed endpoint checks permission server-side; writes are POST-only
 - [ ] No role names, hex colours, raw palette classes or `FeatherIcon` in Vue
 - [ ] Page ≤ 400 lines, component ≤ 300 lines
+- [ ] No per-row requests; big lists paged on the server; heavy widgets loaded async
 - [ ] `yarn build` (or `npm run build`) passes in the frontend folder

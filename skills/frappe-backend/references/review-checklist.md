@@ -28,6 +28,7 @@ written reason.
 - [ ] No SQL built from strings with user input; `%s` / `%(name)s` parameters or `frappe.qb`.
 - [ ] `order_by` and field names from the client are checked against an allowlist.
 - [ ] No queries inside loops over records (N+1).
+- [ ] Columns used in filters and joins are indexed in code (`search_index` or a patch).
 - [ ] Aggregates in `fields` work on the Frappe version the app runs (v16 needs the dict form).
 
 ## Business rules and side effects
