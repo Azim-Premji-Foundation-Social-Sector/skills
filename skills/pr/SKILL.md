@@ -1,170 +1,93 @@
 ---
 name: pr
-description: "Use when writing a PR body."
-metadata:
-  credits:
-    skill: show-me
-    author: Dex Horthy
-    organisation: Humanlayer
-    url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
+description: Write pull request descriptions in the team format: Why, What changed, How to test, Risk and rollback, Deployment notes. Use whenever opening a PR or writing or updating a PR body.
 ---
 
-Use this template for writing the PR body:
+# Pull request descriptions
+
+A PR description has three readers: the **reviewer** deciding whether it's correct, the
+**person deploying** it, and someone reading the history months later. Write for all three:
+plain, professional language, facts over adjectives, no slang or emojis.
+
+## Title
+Same style as the commit: `type(scope): summary`, imperative, at most 72 characters.
+Example: `fix(leave): stop double-counting half-day leave in the balance`.
+
+## Template
 
 ```markdown
-## Summary
+## Why
+<One or two sentences: the problem or need, and who it affects. Link the issue: "Closes #123".>
 
-<diagram, diff-sketch, or tree>
+## What changed
+- <One bullet per change, in the project's domain terms.>
+- <Optional: one small diagram, file tree or diff sketch when it makes the change clearer.>
 
-## Evidence
+## How to test
+1. <Steps or commands a reviewer can run.>
+2. <Expected result.>
 
-- **Before:** <screenshot/output/failing test run>
-  **After:** <screenshot/output/passing test run>
+**Results:** <before → after: test output, numbers, or screenshots for UI changes.>
+**Not tested:** <what wasn't run, and why. Omit if everything was.>
 
-## Merge Danger
+## Risk and rollback
+**Risk:** <Low | Medium | High>. <What could break, and for whom.>
+**Rollback:** <how to undo it: revert, plus any data, patch or settings steps.>
 
-**Door:** <one-way or two-way>
-
-<optional: description>
-
-**Blast Radius:** <one-word description>
-
-<optional: potential ramifications of merge>
+## Deployment notes
+<Steps in order, or "None.">
 ```
 
-## Sections
+## Writing each section
 
-Skip all preambles and keep prose brief. Use the user's domain language from `GLOSSARY.md`.
+**Why.** The problem, not the solution. Say who notices it (applicants, finance staff, admins).
+If there's an issue or ticket, link it. Skip "This PR aims to…".
 
-### Summary
+**What changed.** One bullet per change a reviewer should know about, grouped by area when
+there are many. Use the project's own terms (from `GLOSSARY.md`, or `spec/GLOSSARY.md` in
+Frappe apps); if there's no glossary, use the names in the code. Add **one** visual only when it
+explains faster than words: see [references/visuals.md](references/visuals.md) for which kind
+to pick. Mention what you deliberately did *not* change if a reviewer would expect it.
 
-Pick the smallest view that makes the key point clear.
+**How to test.** Steps someone else can follow without asking you: the site or page, the user or
+role to log in as, the data to use, what to click or run, and what they should see. Then the
+evidence you collected:
+- **Tests:** the command and its result (`bench --site test run-tests --module … → 12 passed`).
+  For a bug fix, name the test that failed before and passes now.
+- **UI changes:** before and after screenshots, at desktop and 360px width if layout changed.
+- **Permission changes:** results for a full-access user, a restricted user, and a direct API call.
+- **Performance changes:** the measurement before and after, with the conditions.
 
-- Show logic or an algorithm as pseudocode:
+Never write "tested locally" on its own. If something wasn't tested, say so and why.
 
-```text
-on(save)
-  if content is unchanged
-    return cached result
-  write new content
-  return fresh result
-```
+**Risk and rollback.** Pick the level honestly:
 
-- Show runtime control flow as a call tree:
+| Risk | Typical changes |
+|---|---|
+| **Low** | New, additive code behind existing permissions; docs; styling; easy to revert |
+| **Medium** | Changes behaviour users will notice; shared code, hooks or APIs other code calls; new background jobs |
+| **High** | Data migrations or patches that rewrite data; permission or role changes; removing or renaming fields or DocTypes; anything money, marks or legal records depend on |
 
-```text
-submitForm
-  createSession
-    persistPrompt
-    launchAgent
-  navigateToSession
-```
+Then say how to undo it. A plain revert is enough for Low. For changes that can't simply be
+reverted (a patch that rewrote data, a deleted field), say so plainly and give the recovery path:
+take a backup first, keep the old column until verified, a reverse patch.
 
-- Show UI structure as a component tree, including state and module boundaries that matter:
+**Deployment notes.** Everything the deployer must do, in order. For Frappe apps, check each:
+- app branches are as expected before migrating (a DocType missing from the code gets deleted);
+- `bench --site <site> migrate`, naming the new patches it will run;
+- `bench build --app <app>` if frontend files changed;
+- `bench restart` (or the supervisor/systemd equivalent);
+- `bench --site <site> clear-cache` after permission or hook changes;
+- new settings, fixtures, roles or scheduler jobs to configure, and environment variables.
 
-```text
-<SessionPage> (apps/example/src/routes/session.tsx)
-  useSessionEvents()
-  <SessionToolbar>
-    <RunSkillButton> (packages/ui)
-```
+Write "None." when there's nothing to do, so the deployer knows you checked.
 
-- Show file responsibility or a broad refactor as a shallow file tree:
+## Style
+- Short. Bullets over paragraphs. No headings beyond the five above; drop none of them (write
+  "None." instead).
+- Present tense for what the change does ("Adds…", "Fixes…").
+- Keep unrelated changes out of the PR, or list them under **What changed** with the reason.
+- When review changes the PR, update the description so it still matches the code.
+- No secrets, internal credentials or personal data in descriptions or screenshots.
 
-```text
-src/
-├── commands/       # parses user actions
-├── sessions/       # owns session state
-└── transport/      # sends API requests
-```
-
-- Show component interaction, control flow, or data flow with Mermaid:
-
-```mermaid
-sequenceDiagram
-    participant User
-    participant UI
-    participant Daemon
-    User->>UI: choose command
-    UI->>Daemon: send expanded prompt
-    Daemon-->>UI: stream result
-```
-
-- Use `diff` when the point is what changes and the surrounding shape already exists. Match the diff shape to the topic.
-
-For a component change:
-
-```diff
- <SessionPage>
-   useSessionEvents()
-   <SessionToolbar>
-+    <RunSkillButton />
-   <SessionTimeline>
-+    <SkillResultCard />
-```
-
-For a file-layout change:
-
-```diff
- src/
- ├── commands/
-+│   └── show-me.ts       # expands the slash command
- ├── sessions/
--└── transport.ts
-+└── transport/
-+    ├── client.ts
-+    └── stream.ts
-```
-
-For a call-tree or call-stack change:
-
-```diff
- submitForm
-   createSession
-     persistPrompt
-+    expandSkillMention
-     launchAgent
--  navigateToSession
-+  navigateToSession
-+    subscribeToEvents
-```
-
-For a state or control-flow change:
-
-```diff
- on(save)
--  write content
-+  if content is unchanged
-+    return cached result
-+  write new content
-+  invalidate cache
-```
-
-- Show the whole block when most of it is new, when omitted context would hide ownership or order, or when the user needs a copyable target shape:
-
-```ts
-function expandSkill(command: string): string {
-  const skillName = command.slice(1);
-  return `use the ${skillName} skill`;
-}
-```
-
-#### Guidance
-
-Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
-
-You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
-
-### Evidence
-
-Concrete evidence that the change works. Show a before and after.
-
-Screenshots are S-tier - when the environment is set up for it and the change is visual.
-
-Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
-
-### Merge Danger
-
-Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
-
-The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.
+A complete example: [references/example.md](references/example.md).
