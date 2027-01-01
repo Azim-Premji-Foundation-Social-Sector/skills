@@ -1,7 +1,7 @@
 {
   "name": "team-vue",
-  "version": "1.9.0",
-  "description": "Team standards for Vue 3 + frappe-ui 1.2.0 frontends and dashboards: vue-architecture, vue-common-components, dashboard-guide, form-design, frappe-backend, the official frappe-ui reference (v1.2.0), plus the pr skill for PR bodies, the mobile-native skill for native-feeling mobile web apps, and the codebase-design, improve-codebase-architecture, grilling and domain-modeling skills for design reviews.",
+  "version": "1.10.0",
+  "description": "Team standards for Vue 3 + frappe-ui 1.2.0 frontends and dashboards: vue-architecture, vue-common-components, dashboard-guide, form-design, frappe-backend, the official frappe-ui reference (v1.2.0), plus the pr skill for PR bodies, the mobile-native skill for native-feeling mobile web apps, the codebase-design, improve-codebase-architecture, grilling and domain-modeling skills for design reviews, and the performance and core-web-vitals skills for faster pages.",
   "author": {
     "name": "Tech4socialsector"
   }

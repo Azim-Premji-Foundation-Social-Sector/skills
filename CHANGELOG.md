@@ -9,6 +9,50 @@ Version numbers follow [Semantic Versioning](https://semver.org); the current ve
 
 ---
 
+## v1.10.0 (2027-01-01)
+
+### Features
+- **New skill: `performance`**, by Addy Osmani. Makes web pages load and respond faster, and
+  measures first: a browser trace, Lighthouse or real-user data, with before/after numbers.
+  Without a running page it labels findings as guesses to verify. Covers loading order, JS
+  bundle size, images, fonts, caching, layout thrashing, long lists and third-party scripts.
+- **New skill: `core-web-vitals`**, by Addy Osmani. Fixes Google's three page-experience scores:
+  LCP (loading), INP (response to clicks and taps) and CLS (content jumping), with a guide for
+  each.
+- Both are copied unchanged from `addyosmani/web-quality-skills@afa8da9` (MIT), with
+  `LICENSE.md` and a `VERSION.md` showing how to update them.
+- **New upstream skill: `frappe-code-review`**, Frappe's official review checklist:
+  correctness, security, performance (response-time targets, indexes in code, caching, no DB
+  calls in loops), concurrency, API compatibility and tests. The installer downloads it from
+  `frappe/skills@d213dce`, the same commit as `frappe-app-dev`; that repo has no licence, so
+  it isn't copied here.
+- **`vue-architecture` §9 Performance** (new): measure first; load heavy widgets with
+  `defineAsyncComponent`; page and filter on the server; no per-row requests; `shallowRef` /
+  `markRaw` for big data and chart objects; stable `:key`; virtualise only when paging isn't
+  possible; clean up listeners. The old §9 and §10 are now §10 and §11.
+- **`frappe-backend` §3**: indexes in code, aggregate in SQL, `get_value` over `get_doc`,
+  `frappe.utils.caching` decorators, and a pointer to `frappe-code-review` §3. One new
+  review-checklist line for indexes.
+
+### Bug Fixes
+- None.
+
+### Implementation
+- Checked on Vue 3.5: `<component :is="() => import('./X.vue')">` (in the upstream
+  `core-web-vitals` Vue example) renders the text `[object Promise]`, while
+  `defineAsyncComponent` renders the component. Noted in `core-web-vitals/VERSION.md`; the
+  correct pattern is in `vue-architecture` §9.
+- Index and cache APIs named in `frappe-backend` exist on Frappe 15.117 and 16.65.
+
+### Upgrade notes
+- Run `bash ~/claude-skills/install.sh`. You'll see `installed performance`,
+  `installed core-web-vitals` and `installed frappe-code-review (upstream …)`.
+- The performance skills work best when Claude can record a browser trace with the
+  Chrome DevTools MCP server. It's optional: without it they use Lighthouse or PageSpeed
+  Insights, or static inspection.
+
+---
+
 ## v1.9.0 (2026-12-31)
 
 ### Features

@@ -9,7 +9,8 @@ How the team writes production Frappe code (v15 and v16): DocType controllers, w
 methods, permission hooks, patches, background jobs, Server Scripts. Every rule here exists
 because breaking it has leaked data or lost data somewhere.
 
-Works with: `frappe-app-dev` (running sites, migrate and tests with Pilot), `vue-architecture`
+Works with: `frappe-app-dev` (running sites, migrate and tests with Pilot), `frappe-code-review`
+(Frappe's own review checklist: correctness, concurrency, performance), `vue-architecture`
 (the Vue side of an API), `dashboard-guide` and `form-design` (their own backend templates follow
 these rules).
 
@@ -64,6 +65,11 @@ Template: [templates/api.py](templates/api.py).
 - SQL: parameters only (`%s`, `%(name)s`) or `frappe.qb`. Never build SQL from strings with user
   input. `order_by` and field names from the client go through an **allowlist**.
 - No N+1 queries: batch lookups with `filters={"name": ["in", names]}`.
+- Speed: index every column you filter or join on, **in code** (`search_index: 1` in the
+  DocType JSON, or `frappe.db.add_index` in a patch), never by hand on one server. Aggregate in
+  SQL, not Python. `get_value` for one column instead of `get_doc`. Cache with
+  `frappe.utils.caching` (`@request_cache`, `@redis_cache`, `@site_cache`), not in
+  `frappe.local` / `frappe.flags`. Targets and details: `frappe-code-review` §3.
 - **v16** rejects SQL functions written as strings in `fields` (`"count(*) as n"`); use the dict
   form (`{"COUNT": "*", "as": "n"}`). v15 only accepts the string. The `dashboard-guide`
   template shows a helper that works on both.
