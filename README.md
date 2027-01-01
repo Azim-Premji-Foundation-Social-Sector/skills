@@ -15,7 +15,7 @@ Repo: <https://github.com/Tech4socialsector/skills> (public) · [Release notes](
 | `dashboard-guide` | build, change or review a dashboard (UI design, KPIs, charts, filters, drilldowns, exports, security), with ready Vue + backend templates |
 | `form-design` | build or review a data-entry form: section layout and spacing, bold labels and small hints, frozen (read-only) fields, page length, error summary, accessibility (WCAG 2.2), Save draft, declarations that must be ticked before Submit, with tested Vue + backend templates |
 | `frappe-backend` | write or review Frappe Python: permissions and when a role may be hardcoded, whitelisted methods, safe queries, controllers, permission hooks, patches, migrate safety, tests, with templates tested on v15 and v16 |
-| `pr` | write a pull request body: Summary (diagram / diff-sketch / tree), Evidence (before → after), Merge Danger (one- or two-way door, blast radius). By [Matt Pocock](https://www.aihero.dev/skills-pr) (MIT, unchanged) |
+| `pr` | write a pull request description in the team format: Why, What changed, How to test, Risk and rollback, Deployment notes (migrate, patches, build, restart). Adapted from [Matt Pocock's](https://www.aihero.dev/skills-pr) `pr` skill (MIT) |
 | `codebase-design` | design or restructure a module: shared deep-module vocabulary (module, interface, depth, seam, adapter, leverage, locality), deepening by dependency type, "design it twice". By [Matt Pocock](https://github.com/mattpocock/skills) (MIT, unchanged) |
 | `improve-codebase-architecture` | type `/improve-codebase-architecture`: scans recent hot spots for shallow modules, writes a visual HTML report of deepening candidates, then works through the one you pick. Never runs by itself. By [Matt Pocock](https://github.com/mattpocock/skills) (MIT, unchanged) |
 | `grilling` | say "grill me" about a plan or decision: numbered rounds of questions, each with a recommended answer, until every decision is settled. By [Matt Pocock](https://github.com/mattpocock/skills) (MIT, unchanged) |
@@ -137,7 +137,7 @@ claude-skills/
 │   ├── improve-codebase-architecture/  Matt Pocock's skill (MIT, unchanged)
 │   ├── mobile-native/         Emil Kowalski's mobile-native skill (MIT, unchanged)
 │   ├── performance/           Addy Osmani's performance skill (MIT, unchanged)
-│   ├── pr/                    Matt Pocock's pr skill (MIT, unchanged)
+│   ├── pr/                    SKILL.md, references/ (adapted from Matt Pocock's pr skill, MIT)
 │   ├── vue-architecture/      SKILL.md, references/, templates/
 │   └── vue-common-components/ SKILL.md, references/, templates/
 └── tests/
@@ -194,7 +194,7 @@ git pull
 - Keep `SKILL.md` short. Put details in `references/*.md` and code in `templates/`.
 - No secrets, credentials, personal data or internal URLs. **This repo is public.**
 - **Vendored skills** (`codebase-design/`, `core-web-vitals/`, `domain-modeling/`, `frappe-ui/`,
-  `grilling/`, `improve-codebase-architecture/`, `mobile-native/`, `performance/`, `pr/`) are copied unchanged from MIT-licensed repos, with
+  `grilling/`, `improve-codebase-architecture/`, `mobile-native/`, `performance/`) are copied unchanged from MIT-licensed repos, with
   `LICENSE.md` and a `VERSION.md` saying where they came from and how to update them. Don't edit
   them; put team rules in our own skills.
 - **Don't edit `skills/frappe-ui/`.** It's the official upstream reference. To upgrade it, follow

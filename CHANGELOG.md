@@ -9,6 +9,35 @@ Version numbers follow [Semantic Versioning](https://semver.org); the current ve
 
 ---
 
+## v1.11.0 (2027-01-01)
+
+### Features
+- **`pr` is now a team skill with a professional format.** PR descriptions use five plain
+  headings: **Why**, **What changed**, **How to test**, **Risk and rollback** and
+  **Deployment notes**, replacing Summary / Evidence / "Merge Danger" (door, blast radius).
+  - **How to test** asks for steps a reviewer can follow plus real evidence (test command and
+    result, before/after screenshots, permission results for full-access and restricted users),
+    and for what wasn't tested. "Tested locally" alone isn't enough.
+  - **Risk and rollback** uses a Low / Medium / High table and says how to undo the change,
+    including the recovery path when a patch rewrote data.
+  - **Deployment notes** lists Frappe steps in order (check branches, migrate and the patches it
+    runs, `bench build`, restart, clear cache, settings) or "None."
+  - The title follows the commit style: `type(scope): summary`, at most 72 characters.
+  - The visuals menu (pseudocode, call trees, file trees, diffs, Mermaid) moved to
+    `references/visuals.md`; `references/example.md` is a complete example.
+- Adapted from Matt Pocock's `pr` skill (MIT): `LICENSE.md` is kept and `CREDITS.md` says what
+  changed. `VERSION.md` and `agents/openai.yaml` (upstream-only) are removed, so it's now
+  edited like any team skill.
+
+### Bug Fixes
+- None.
+
+### Upgrade notes
+- Run `bash ~/claude-skills/install.sh`. `/pr` keeps its name; new PRs come out in the new
+  format. Existing PR descriptions don't need to change.
+
+---
+
 ## v1.10.0 (2027-01-01)
 
 ### Features
